@@ -8,7 +8,6 @@ import { siteConfig } from "@/data/site";
 
 const navItems = [
   { href: "/projects", label: "Projects" },
-  { href: "/experience", label: "Experience" },
   { href: "/certifications", label: "Certifications" },
 ];
 

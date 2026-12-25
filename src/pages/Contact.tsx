@@ -30,10 +30,10 @@ const Contact = () => {
           </FadeIn>
           <FadeIn delay={0.15}>
             <p className="text-muted-foreground text-base sm:text-lg leading-relaxed">
-              I'm always open to discussing backend engineering roles, new
-              projects, or opportunities to build reliable systems together.
-              Whether you have a question or just want to say hi, feel free to
-              reach out!
+              I enjoy talking about technology — especially Java, backend
+              systems, and software engineering. Whether you have a question,
+              want to exchange ideas, or just want to say hi, feel free to reach
+              out!
             </p>
           </FadeIn>
         </div>

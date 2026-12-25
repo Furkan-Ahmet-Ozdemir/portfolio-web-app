@@ -39,16 +39,6 @@ export const education: Education[] = [
 
 export const certifications: Certification[] = [
   {
-    title: "Advanced Java",
-    issuer: "BTK Academy",
-    tag: "Java",
-  },
-  {
-    title: "Introduction to Programming with Java",
-    issuer: "BTK Academy",
-    tag: "Java",
-  },
-  {
     title: "Database Design and Database Programming with SQL",
     issuer: "Oracle Academy",
     tag: "Database",
@@ -57,6 +47,16 @@ export const certifications: Certification[] = [
     title: "bitaksi Go Bootcamp",
     issuer: "Coderspace",
     tag: "Go",
+  },
+  {
+    title: "Advanced Java",
+    issuer: "BTK Academy",
+    tag: "Java",
+  },
+  {
+    title: "Introduction to Programming with Java",
+    issuer: "BTK Academy",
+    tag: "Java",
   },
 ];
 

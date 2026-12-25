@@ -5,7 +5,6 @@ import { lazy, Suspense } from "react";
 import QuoteSection from "./components/QuoteSection";
 
 const ProjectSection = lazy(() => import("./components/ProjectSection"));
-const ExperienceSection = lazy(() => import("./components/ExperienceSection"));
 const CredentialsSection = lazy(() => import("./components/CredentialsSection"));
 const Stats = lazy(() => import("./components/Stats"));
 
@@ -25,11 +24,6 @@ const App = () => {
           <Suspense fallback={<SectionFallback />}>
             <FadeIn>
               <ProjectSection />
-            </FadeIn>
-          </Suspense>
-          <Suspense fallback={<SectionFallback />}>
-            <FadeIn>
-              <ExperienceSection />
             </FadeIn>
           </Suspense>
           <Suspense fallback={<SectionFallback />}>
