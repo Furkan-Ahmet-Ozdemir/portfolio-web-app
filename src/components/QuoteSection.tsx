@@ -1,7 +1,6 @@
 import { quotes } from "@/data/quote";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { MusicPlayer } from "./MusicPlayer";
 
 const QuoteSection = () => {
   const [index, setIndex] = useState(0);
@@ -61,8 +60,6 @@ const QuoteSection = () => {
           </AnimatePresence>
         </div>
 
-        {/* Music Player */}
-        <MusicPlayer />
       </section>
     </>
   );

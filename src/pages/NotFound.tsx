@@ -17,12 +17,12 @@ const NotFound = ({ backPath, backLabel }: NotFoundProps) => {
   if (location.pathname.startsWith("/projects")) {
     targetPath = "/projects";
     targetLabel = "Back to Projects";
-  } else if (location.pathname.startsWith("/blogs")) {
-    targetPath = "/blogs";
-    targetLabel = "Back to Blogs";
-  } else if (location.pathname.startsWith("/opensource")) {
-    targetPath = "/opensource";
+  } else if (location.pathname.startsWith("/experience")) {
+    targetPath = "/experience";
     targetLabel = "Back to Experience";
+  } else if (location.pathname.startsWith("/certifications")) {
+    targetPath = "/certifications";
+    targetLabel = "Back to Certifications";
   }
 
   if (backPath) targetPath = backPath;

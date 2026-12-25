@@ -4,9 +4,20 @@ export interface Quote {
 }
 
 export const quotes: Quote[] = [
-  { text: "Preoccupied with a single leaf, you won't see the tree.", author: ""},
-  { text: "Preoccupied with a single tree, you'll miss the entire forest.",  author: ""},
-  { text: "Don't be preoccupied with a single spot.",  author: ""},
-  { text: "See everything in its entirety... effortlessly.", author: "" },
-  { text: "That is what it means to truly 'see'.",  author: "Takuan Sōhō"}
+  {
+    text: "Simplicity is prerequisite for reliability.",
+    author: "Edsger W. Dijkstra",
+  },
+  {
+    text: "Any fool can write code that a computer can understand. Good programmers write code that humans can understand.",
+    author: "Martin Fowler",
+  },
+  {
+    text: "Programs must be written for people to read, and only incidentally for machines to execute.",
+    author: "Harold Abelson",
+  },
+  {
+    text: "Clean code always looks like it was written by someone who cares.",
+    author: "Michael Feathers",
+  },
 ];

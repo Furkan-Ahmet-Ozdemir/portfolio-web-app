@@ -1,18 +1,20 @@
-# Portfolyo Web Uygulaması
+# Furkan Ahmet Özdemir — Portfolyo Web Uygulaması
 
-[CharanMunur/Portfolio](https://github.com/CharanMunur/Portfolio) projesinin tasarımı, düzeni ve animasyonları korunarak **tamamen statik** hâle getirilmiş bir React + TypeScript portfolyo uygulamasıdır. GitHub Pages üzerinde (özel alan adıyla veya `kullanici.github.io/depo-adi` alt yoluyla) çalışacak şekilde yapılandırılmıştır.
+Furkan Ahmet Özdemir'in (Software Engineer – Backend Developer) portfolyosu. [CharanMunur/Portfolio](https://github.com/CharanMunur/Portfolio) projesinin tasarımı, düzeni ve animasyonları korunarak **tamamen statik** bir React + TypeScript uygulamasına dönüştürülmüştür. GitHub Pages üzerinde (özel alan adıyla veya `kullanici.github.io/depo-adi` alt yoluyla) çalışacak şekilde yapılandırılmıştır.
 
-> **Not:** Proje iskeleti hazırdır. İçerikler (isim, biyografi, projeler, blog yazıları, sosyal hesaplar, iletişim, favicon vb.) hâlâ büyük ölçüde orijinal şablonun içeriğidir; kendi bilgilerinizle değiştirmek için aşağıdaki [İçerik Özelleştirme](#içerik-özelleştirme) bölümüne bakın.
+İçerikler İngilizce CV'den alınmıştır: deneyimler, eğitim, sertifikalar, yetenekler, iletişim bilgileri ve gerçek GitHub projeleri (`stream-platform`, `go-book-store`, `Laravel-Rent-A-Car`, `Spring-vet`). Site içeriği İngilizce, dokümantasyon Türkçedir.
 
 ---
 
 ## Neler Değişti?
 
-Orijinal projedeki sunucu tarafı ve ücretli/üçüncü taraf bağımlılıklar kaldırıldı:
+Orijinal projedeki sunucu tarafı ve ücretli/üçüncü taraf bağımlılıklar kaldırıldı, içerik ve bazı bölümler portfolyo sahibine uyarlandı:
 
 - **Kaldırıldı:** Supabase ziyaretçi sayacı ve veritabanı bağlantısı, parmak izi (fingerprint) takibi, Vercel Serverless Functions (`api/`), `vercel.json`, Umami analitik betiği, ilgili ortam değişkenleri ve kullanılmayan bağımlılıklar.
 - **Kaldırıldı:** Ziyaretçi sayacı bileşeni ve `skeleton`, `rim-button`, `mode-toggle`, `separator`, `avatar` gibi kullanılmayan dosyalar.
-- **Korundu:** Tüm portfolyo bölümleri (Hero, Teknolojiler, Projeler + detay sayfaları, Açık Kaynak + detay sayfaları, Blog + Markdown okuyucu, GitHub Aktivitesi, İletişim), karanlık/aydınlık/sistem tema desteği, animasyonlar, yönlendirme ve mobil uyumlu düzen.
+- **Kaldırıldı / Değiştirildi:** Orijinal yazarın Açık Kaynak katkıları, blog yazıları, müzik çalar ve parçası, "Stargazer" tanıtım balonu, alıntıları, avatarları, proje görselleri ve sosyal medya bağlantıları kaldırıldı.
+- **Yeni bölümler:** Açık Kaynak → **Experience** (dikey zaman çizelgesi + `/experience`, `/experience/:slug`), Bloglar → **Education & Certifications** (`/certifications`). Proje tanıtım balonu (`ProjectPromo`) gerçek bir projeyi öne çıkarır.
+- **Korundu:** Hero, Teknolojiler, Projeler + detay sayfaları, GitHub Aktivitesi, Alıntılar (`QuoteSection`), İletişim, karanlık/aydınlık/sistem tema desteği, animasyonlar, yönlendirme ve mobil uyumlu düzen.
 - **Yeni:** GitHub verileri ziyaretçi isteklerinde GitHub API'lerine gitmek yerine, GitHub Actions ile 3 saatte bir güncellenen statik `public/data/github.json` dosyasından okunur.
 
 ---
@@ -32,13 +34,12 @@ Orijinal projedeki sunucu tarafı ve ücretli/üçüncü taraf bağımlılıklar
 
 ## Rotalar
 
-- `/` — Ana sayfa (Hero, Teknolojiler, Projeler, Açık Kaynak, Bloglar, GitHub Aktivitesi, Alıntı)
+- `/` — Ana sayfa (Hero, Teknolojiler, Projeler, Experience, Education & Certifications, GitHub Aktivitesi, Alıntı)
 - `/projects` — Tüm projeler
 - `/projects/:slug` — Proje detayı
-- `/opensource` — Açık kaynak katkıları
-- `/opensource/:slug` — Açık kaynak katkı detayı
-- `/blogs` — Blog yazıları
-- `/blogs/:slug` — Markdown blog okuyucu
+- `/experience` — Tüm deneyimler
+- `/experience/:slug` — Deneyim detayı
+- `/certifications` — Eğitim, sertifikalar ve diller
 - `/contact` — İletişim ve sosyal bağlantılar
 
 Tüm rotalar doğrudan açıldığında/yenilendiğinde çalışır: derleme sonrası `dist/404.html` oluşturulur ve GitHub Pages bilinmeyen yollar için bu SPA kabuğunu sunar.
@@ -139,30 +140,34 @@ $env:GITHUB_REPOSITORY = "Furkan-Ahmet-Ozdemir/portfolio-web-app"; npm run build
 ├── public/
 │   ├── CNAME                    # (İsteğe bağlı) özel alan adı
 │   ├── data/github.json         # Üretilen statik GitHub verisi (otomatik commit edilir)
-│   ├── images/ projects/ tech/ social/ audio/
+│   ├── Furkan-Ahmet-Ozdemir-CV.pdf # Hero'daki "Resume" bağlantısı
+│   ├── images/                  # avatar.jpg, og-image.png
+│   ├── projects/                # Proje kapak görselleri
+│   ├── social/                  # Sosyal medya ikonları
+│   ├── tech/                    # Teknoloji ikonları
 │   └── favicon.svg
 ├── scripts/
 │   └── fetch-github.mjs         # Statik GitHub verisi toplayıcı (token gerektirmez)
 ├── src/
 │   ├── components/
 │   │   ├── ui/                  # Radix + CVA tabanlı temel bileşenler
-│   │   ├── helpers/             # FadeIn, TechIcon, SocialIcon, ScrollToTop, SmoothScroll, SkillRow
-│   │   └── *.tsx                # Hero, Navbar, Stats, GitHubStars, Footer, Projeler, Bloglar...
-│   ├── data/                    # Portfolyo içeriği (projects, opensource, blog, tech, socials, quote, site)
+│   │   ├── helpers/             # FadeIn, TechIcon, SocialIcon, ScrollToTop, SmoothScroll, SkillRow, CompanyMark, ...
+│   │   └── *.tsx                # Hero, Navbar, Stats, GitHubStars, Footer, Projeler, Experience, Sertifikalar, ...
+│   ├── data/                    # Portfolyo içeriği (projects, experience, credentials, tech, socials, quote, site)
 │   ├── hooks/useGitHubActivity.ts
 │   ├── lib/
 │   │   ├── asset.ts             # BASE_URL uyumlu varlık yolu çözücü
 │   │   ├── githubData.ts        # Statik JSON okuyucu, 3 saatlik önbellek, eski veriye düşüş
 │   │   ├── motionVariants.ts
 │   │   └── utils.ts
-│   ├── pages/                   # Rota sayfaları (Projects, ProjectDetail, BlogDetail, Contact...)
+│   ├── pages/                   # Rota sayfaları (Projects, ProjectDetail, Experience, ExperienceDetail, Credentials, Contact, NotFound)
 │   ├── providers/theme-provider.tsx
 │   ├── App.tsx
 │   ├── main.tsx                 # BrowserRouter (basename = BASE_URL) ve rotalar
 │   └── index.css                # Tema değişkenleri, animasyonlar, tipografi
 ├── vite.config.ts               # base, site URL, robots/sitemap, 404.html kopyalama
 ├── index.html                   # Meta etiketleri (%SITE_URL%, %BASE_URL%)
-├── rules.md                     # Tasarım/mimari kuralları
+├── rules.md                     # Tasarım/mimari kuralları (orijinal şablondan)
 ├── LICENSE                      # Apache-2.0 (bu depo)
 └── LICENSE-MIT                  # Orijinal projenin MIT lisansı
 ```
@@ -174,23 +179,24 @@ $env:GITHUB_REPOSITORY = "Furkan-Ahmet-Ozdemir/portfolio-web-app"; npm run build
 | Ne? | Nerede? |
 | --- | --- |
 | İsim, biyografi, avatar, etiketler, sosyal ikonlar | `src/components/Hero.tsx`, `src/data/socials.ts` |
-| Navbar kullanıcı adı (`@charanmunur`) ve footer ismi | `src/components/Navbar.tsx`, `src/components/Footer.tsx` |
+| Site geneli bilgiler (isim, kullanıcı adı, e-posta, telefon, konum, CV yolu) | `src/data/site.ts` |
+| Navbar kullanıcı adı (`@furkanahmetozdemir`) ve footer ismi | `src/components/Navbar.tsx`, `src/components/Footer.tsx` |
 | Sayfa başlığı, açıklama, anahtar kelimeler, OG/Twitter etiketleri | `index.html` |
 | Projeler ve görselleri | `src/data/projects.ts`, `public/projects/` |
-| Açık kaynak katkıları | `src/data/opensource.ts`, `public/images/opensource/` |
-| Blog yazıları (Markdown) ve kapakları | `src/data/blog.ts`, `public/images/` |
+| İş deneyimleri | `src/data/experience.ts` |
+| Eğitim, sertifikalar ve diller | `src/data/credentials.ts`, `src/components/CredentialsGroups.tsx` |
 | Teknolojiler ve ikonları | `src/data/tech.ts`, `public/tech/` |
-| Alıntılar ve müzik çalar parçası | `src/data/quote.ts`, `src/components/QuoteSection.tsx`, `src/components/MusicPlayer.tsx` (`public/audio/`, `public/images/`) |
+| Alıntılar | `src/data/quote.ts`, `src/components/QuoteSection.tsx` |
 | GitHub kullanıcısı (veri) | `GITHUB_USERNAME` depo değişkeni veya `node scripts/fetch-github.mjs --username <kullanici>` |
 | Yıldız sayısı gösterilen depo | `src/data/site.ts` (`githubRepo`) |
-| Öne çıkan/tanıtım balonu (StargazerPromo) | `src/components/StargazerPromo.tsx` |
+| Proje tanıtım balonu | `src/components/ProjectPromo.tsx` |
+| CV dosyası | `public/Furkan-Ahmet-Ozdemir-CV.pdf`, `src/data/site.ts` (`resume`) |
 | Özel alan adı | `public/CNAME` |
 
 Notlar:
 
-- `src/data/*.ts` içindeki görsel yolları `/projects/...`, `/tech/...` gibi kök-göreli yazılabilir; `TechIcon`, `SocialIcon`, `ProjectCard`, `ProjectDetail`, `OpenSourceCard`, `OpenSourceDetail`, `BlogDetail` ve diğer bileşenler bunları `assetUrl()` (`src/lib/asset.ts`) ile `BASE_URL` ön ekiyle çözer. Yeni bir bileşende statik dosya kullanırken `assetUrl()` kullanın; `next-themes` vb. tarafından üretilen dış URL'ler için gerekmez.
+- `src/data/*.ts` içindeki görsel yolları `/projects/...`, `/tech/...` gibi kök-göreli yazılabilir; `TechIcon`, `SocialIcon`, `ProjectCard`, `ProjectDetail`, `ExperienceDetail`, `ProjectPromo` ve diğer bileşenler bunları `assetUrl()` (`src/lib/asset.ts`) ile `BASE_URL` ön ekiyle çözer. Yeni bir bileşende statik dosya kullanırken `assetUrl()` kullanın; `next-themes` vb. tarafından üretilen dış URL'ler için gerekmez.
 - Rota bağlantıları için `<a href="/...">` yerine React Router'ın `<Link to="/...">` bileşenini kullanın; aksi hâlde alt yol dağıtımında bağlantılar bozulur.
-- Blog Markdown içindeki `/images/...` görselleri ve `/projects/...` gibi iç bağlantılar `BlogDetail.tsx` içinde otomatik olarak base-aware ve SPA uyumlu hâle getirilir.
 - `public/CNAME` ekledikten sonra `index.html` içindeki `%SITE_URL%` ve `%BASE_URL%` yer tutucuları derlemede otomatik doldurulur.
 
 ---

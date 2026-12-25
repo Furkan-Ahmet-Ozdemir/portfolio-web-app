@@ -1,12 +1,12 @@
-import { projectTech } from "@/data/tech";
-import type { TechItem } from "@/data/tech";
+import { tech, type TechItem } from "@/data/tech";
 
 export interface Project {
   name: string;
   imgSrc: string;
   description: string;
   techStack: TechItem[];
-  liveLink: string;
+  /** Optional public deployment. Omitted when the project is only available as source. */
+  liveLink?: string;
   githubLink: string;
   about: string;
   features: string[];
@@ -14,179 +14,99 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    name: "Stargazer",
-    imgSrc: "/projects/stargazer.png",
+    name: "Stream Platform",
+    imgSrc: "/projects/stream-platform.png",
     description:
-      "A client-side developer tool that transforms GitHub stargazers and repository milestones into 1600×900 social cards and 60fps MP4 celebration loops - powered by WebCodecs, HTML5 Canvas, and Astro.",
+      "A microservices video streaming platform with parallel FFmpeg HLS transcoding, a Go/gRPC media service, JWT auth, Kafka events, and Elasticsearch search.",
     about:
-      "A privacy-first web application designed for open-source maintainers. Stargazer queries live contributor metadata directly from the GitHub REST API, renders deterministic 1600×900 canvas frames, and encodes native MP4 video loops frame-by-frame in-browser using WebCodecs - eliminating backend rendering queues and server tracking.",
+      "A microservices-based video streaming platform built around a Spring Boot API gateway, user service, and catalog service, paired with a Go gRPC movie service for media processing. Uploaded videos are transcoded into adaptive HLS streams and stored in an S3-compatible MinIO bucket, while Kafka, Redis, and Elasticsearch power event-driven messaging, caching, and search.",
     features: [
-      "In-browser WebCodecs & mp4-muxer pipeline encodes true 60fps MP4 video loops with hardware acceleration and zero backend dependencies",
-      "100% client-side architecture keeps GitHub Personal Access Tokens strictly in transient React state with zero server tracking or databases",
-      "8 curated 2D canvas animation engines (Spotlight, Hyperdrive, Orbit, Milestone, etc.) with sub-millisecond deterministic frame drawing",
-      "Interactive Framer Motion studio preview stage with live theme switching between Obsidian dark and Warm Stone light variants",
+      "API gateway with REST proxying, JWT pre-validation, rate limiting, security headers, and CORS",
+      "User service with JWT access and refresh tokens, role-based access control, BCrypt hashing, and brute-force protection",
+      "Catalog service covering movie CRUD, categories, ratings, watch history, and watchlists",
+      "Go gRPC movie service handling video uploads, parallel FFmpeg transcoding (360p to 4K), HLS streaming, thumbnails, and subtitles",
+      "Kafka-based event-driven messaging and Elasticsearch full-text, autocomplete, and faceted search",
+      "Redis caching, MinIO S3-compatible object storage, and PostgreSQL persistence",
+      "Docker Compose setup with Prometheus and Grafana metrics plus Jaeger distributed tracing",
     ],
     techStack: [
-      projectTech.astro,
-      projectTech.react,
-      projectTech.typescript,
-      projectTech.tailwindcss,
-      projectTech.webcodecs,
-      projectTech.framermotion,
+      tech.java,
+      tech.springboot,
+      tech.go,
+      tech.kafka,
+      tech.redis,
+      tech.elasticsearch,
+      tech.postgresql,
+      tech.docker,
+      tech.jwt,
     ],
-    liveLink: "https://stargazer.charanmunur.in",
-    githubLink: "https://github.com/CharanMunur/stargazer",
+    githubLink: "https://github.com/Furkan-Ahmet-Ozdemir/stream-platform",
   },
   {
-    name: "Shrtn",
-    imgSrc: "/projects/shrtn.png",
+    name: "Go Book Store API",
+    imgSrc: "/projects/go-book-store.png",
     description:
-      "A production URL shortener with sub-20ms edge redirects, smart device routing, auto-destruct links, and deep click analytics - deployed across Cloudflare, Render, and Vercel.",
+      "A RESTful book store API built with Go, Gin, GORM, and PostgreSQL, structured in clean layers with DTOs, mappers, and a Docker Compose setup.",
     about:
-      "A full-stack URL shortener & analytics platform. Short links resolve in under 20ms via a Go WebAssembly worker on Cloudflare Edge that queries Upstash Redis - asynchronously logging click data to PostgreSQL through Spring Boot. Supports custom aliases, auto-destruct limits, password protection, smart iOS/Android routing, QR codes, and deep per-link analytics with UTM tracking, referrer categorization, and a 7-day growth velocity.",
+      "A REST API for managing books and authors, written in Go with the Gin web framework and GORM. The codebase is organized into controllers, services, repositories, DTOs, and mappers, with PostgreSQL running alongside the app through Docker Compose.",
     features: [
-      "Go WebAssembly worker on Cloudflare Edge handles redirects in under 20ms across 300+ global locations using Upstash Redis REST",
-      "Redirect cache is warmed eagerly on link creation so the first click always hits Redis, never the database",
-      "Auto-destruct links automatically deactivate and evict from cache once a max click threshold is reached",
-      "Smart device routing resolves separate iOS, Android, and desktop destinations from the User-Agent at the edge",
-      "Click tracking runs asynchronously via ctx.waitUntil so analytics writes never affect redirect speed",
-      "Edge asset caching for static bundles eliminates cold-start 502 errors on Render's free tier",
-      "Per-link analytics cover browser, OS, country, referrer category, UTM params, a 7×24 traffic heatmap, and 7-day growth velocity",
-      "Links can be password-protected with bcrypt hashing, generate QR codes, and export analytics as CSV or JSON",
+      "Full CRUD endpoints for books and authors",
+      "Layered structure with controllers, services, repositories, DTOs, and mappers",
+      "GORM-based persistence backed by PostgreSQL",
+      "Structured logging and environment-based configuration",
+      "Dockerfile and Docker Compose setup for a one-command local start",
     ],
-    techStack: [
-      // backend
-      projectTech.go,
-      projectTech.springboot,
-      projectTech.postgresql,
-      projectTech.redis,
-      // frontend
-      projectTech.react,
-      projectTech.typescript,
-      projectTech.tailwindcss,
-      projectTech.shadcnui,
-      projectTech.framermotion,
-      // devops
-      projectTech.cloudflare,
-      projectTech.docker,
-      // auth / other
-      projectTech.jwt,
-      projectTech.webassembly,
-    ],
-    liveLink: "https://shrtn.fun",
-    githubLink: "https://github.com/CharanMunur/shrtn",
+    techStack: [tech.go, tech.postgresql, tech.docker],
+    githubLink: "https://github.com/Furkan-Ahmet-Ozdemir/go-book-store",
   },
   {
-    name: "Clippy",
-    imgSrc: "/projects/clippy.png",
+    name: "Rent A Car",
+    imgSrc: "/projects/rent-a-car.png",
     description:
-      "A native clipboard manager for GNOME/Ubuntu. Captures text and image history, lets you pin, search, and drag entries straight into other apps - built to feel like it belongs on the desktop.",
+      "A car rental web application built with Laravel 8, Jetstream, Livewire, and Tailwind CSS, with a public car catalog, reservations, and a full admin panel.",
     about:
-      "Built after switching from Windows and missing its clipboard history tool. Could not find a Linux equivalent with a clean UI that did not need heavy configuration, so I built one myself in Rust with GTK4 and libadwaita. It follows the system's light/dark theme and accent color automatically, stores everything locally with no cloud or telemetry, and runs quietly in the background until summoned with a global shortcut.",
+      "A car rental platform built on Laravel 8 with Jetstream, Livewire, and Tailwind CSS. Visitors can browse cars by category and view detail pages, authenticated users can make reservations and leave comments, and administrators manage cars, reservations, users, comments, FAQs, messages, and site settings from a dedicated panel.",
     features: [
-      "Automatic clipboard history for both text and images, stored locally in SQLite",
-      "Pin entries to keep them at the top - survives Clear All",
-      "Live search across clipboard history as you type",
-      "Click any entry to copy it instantly, or drag it directly into another app",
-      "Configurable global keyboard shortcut to toggle the window",
-      "Native GNOME look - follows system light/dark theme and accent color via libadwaita",
-      "Packaged as both .deb and .rpm for Debian/Ubuntu and Fedora-based distros",
-      "No cloud sync, no telemetry - everything stays on the machine",
+      "Public car catalog with category pages and detailed car views",
+      "Authenticated reservation flow with a user profile and reservation history",
+      "Admin panel for managing cars, categories, reservations, users, comments, and FAQs",
+      "Admin tools for images, messages, and site settings",
+      "Laravel Mix asset pipeline with Tailwind CSS and Alpine.js",
+      "MySQL-backed persistence with Eloquent models and migrations",
     ],
     techStack: [
-      projectTech.rust,
-      projectTech.gtk4,
-      projectTech.libadwaita,
-      projectTech.sqlite,
+      tech.laravel,
+      tech.php,
+      tech.livewire,
+      tech.mysql,
+      tech.tailwindcss,
     ],
-    liveLink: "https://github.com/CharanMunur/Clippy/releases",
-    githubLink: "https://github.com/CharanMunur/clippy",
+    githubLink: "https://github.com/Furkan-Ahmet-Ozdemir/Laravel-Rent-A-Car",
   },
   {
-    name: "Markdown Editor",
-    imgSrc: "/projects/markdown-editor.png",
+    name: "Spring Vet",
+    imgSrc: "/projects/spring-vet.png",
     description:
-      "A Monaco-powered markdown editor with live GitHub-style preview, PDF export via Print.js, theme toggle, and optional sync scroll to keep both panes aligned.",
+      "A veterinary clinic web application built with Spring Boot, Spring Data JPA, Thymeleaf, and H2 for managing pet owners and their animals.",
     about:
-      "A dual-pane workbench built for writing and previewing markdown in real time. It leverages Monaco Editor for syntax highlighting and code completion, with a live GitHub-styled preview on the right. Shipped with useful features like instant PDF export and synchronized scrolling.",
+      "A Spring MVC web application for a veterinary clinic, focused on registering owners and managing their animals. Built with Spring Boot, Spring Data JPA, Thymeleaf, and Bootstrap, it includes search, CRUD flows, and unit tests, and ships with container and CI configuration.",
     features: [
-      "Monaco Editor with syntax highlighting and code completion",
-      "Live GitHub-styled markdown preview in the right pane",
-      "Sync scroll - preview stays aligned with the editor as you type",
-      "PDF export via Print.js with a single click",
-      "Copy entire content to clipboard",
-      "Dark and light theme toggle",
-      "Content persisted via localStorage across sessions",
-      "Bundled default markdown file for instant demo",
+      "Create, update, list, and delete owners and their animals",
+      "Search animals by animal name or owner name",
+      "Server-rendered UI built with Thymeleaf and Bootstrap",
+      "Persistence layer using Spring Data JPA with Hibernate and an H2 database",
+      "Unit tests covering the application logic",
+      "Dockerfile, Jenkinsfile, and Kubernetes manifests for containerized delivery",
     ],
     techStack: [
-      // frontend core
-      projectTech.react,
-      projectTech.javascript,
-      projectTech.tailwindcss,
-      // main lib
-      projectTech.monaco,
-      // build tool
-      projectTech.vite,
+      tech.java,
+      tech.springboot,
+      tech.hibernate,
+      tech.thymeleaf,
+      tech.maven,
+      tech.docker,
+      tech.intellij,
     ],
-    liveLink: "https://markdown-editor-v1.netlify.app/",
-    githubLink: "https://github.com/CharanMunur/markdown-editor",
-  },
-  {
-    name: "Shadcn Scaffold",
-    imgSrc: "/projects/shadcn-scaffold.png",
-    description:
-      "An automated CLI tool that instantly bootstraps production-ready React applications with Vite, TypeScript, Tailwind CSS v4, and shadcn/ui.",
-    about:
-      "Built to eliminate boilerplate fatigue. shadcn-scaffold is an interactive command-line interface that completely automates modern React project setups. From configuring complex path aliases and injecting dark mode providers, to orchestrating heavy dependencies - this tool condenses hours of manual configuration into a single, lightning-fast terminal command.",
-    features: [
-      "Interactive terminal UI built with React Ink for dynamic package selection",
-      "Zero-config integration of Tailwind CSS v4 and shadcn/ui base components",
-      "Injects fully functional Theme Providers and custom Mode Toggles",
-      "Dynamically patches tsconfig.json and Vite settings to fix path aliasing bugs",
-      "Orchestrates child processes (Execa) for reliable dependency resolution",
-      "Published globally to NPM for instant execution via npx or bunx",
-    ],
-    techStack: [
-      projectTech.nodejs,
-      projectTech.typescript,
-      projectTech.ink,
-      projectTech.commander,
-      projectTech.execa,
-    ],
-    liveLink: "https://www.npmjs.com/package/shadcn-scaffold",
-    githubLink: "https://github.com/CharanMunur/shadcn-scaffold",
-  },
-  {
-    name: "SuperTodo",
-    imgSrc: "/projects/supertodo.png",
-    description:
-      "A full-featured todo app with priorities, due dates, subtasks, and date-grouped views. Animated with Framer Motion and styled with shadcn/ui for a polished experience.",
-    about:
-      "A personal productivity app built to go beyond a basic todo list. It supports subtasks, priority levels, due dates, and groups tasks by date for a cleaner overview. Built with React, shadcn/ui, and Framer Motion, with a heavy focus on animations and a polished user experience.",
-    features: [
-      "Create, edit, and delete tasks with subtask support and completion tracking",
-      "Priority levels (High, Medium, Low) with visual indicators",
-      "Due date picker with date-grouped task views",
-      "Filter by All, Pending, and Completed - sort by status, priority, or date",
-      "Smooth Framer Motion animations on task add, complete, and delete",
-      "Dark and light theme toggle with persistent preference",
-      "Data persisted via localStorage - survives page refresh",
-    ],
-    techStack: [
-      // frontend core
-      projectTech.react,
-      projectTech.javascript,
-      projectTech.tailwindcss,
-      // UI & animation libs
-      projectTech.shadcnui,
-      projectTech.motion,
-      // build tool
-      projectTech.vite,
-    ],
-    liveLink: "https://supertodo-v1.netlify.app/",
-    githubLink: "https://github.com/CharanMunur/supertodo",
+    githubLink: "https://github.com/Furkan-Ahmet-Ozdemir/Spring-vet",
   },
 ];
-
-// End of projects data

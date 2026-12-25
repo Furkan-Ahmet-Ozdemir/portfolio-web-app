@@ -1,5 +1,4 @@
 import ProjectCard from "@/components/ProjectCard";
-import ComingSoonCard, { ComingSoonCardWide } from "@/components/ComingSoonCard";
 import { projects } from "@/data/projects";
 import { useNavigate } from "react-router-dom";
 import { ChevronLeft } from "lucide-react";
@@ -7,7 +6,6 @@ import { FadeIn } from "@/components/helpers/FadeIn";
 
 const Projects = () => {
   const navigate = useNavigate();
-  const isEven = projects.length % 2 === 0;
 
   return (
     <main className="mx-auto flex w-full max-w-3xl flex-col px-6 pt-6 pb-8 sm:pt-12 sm:pb-12 space-y-6">
@@ -29,8 +27,8 @@ const Projects = () => {
           All Projects
         </h1>
         <p className="text-muted-foreground font-light text-lg">
-          A collection of my recent work, side projects, and experiments. Built
-          from scratch with a focus on clean code and great user experiences.
+          Backend services, microservices, and full-stack applications I have
+          built — each one is open source on GitHub.
         </p>
       </FadeIn>
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8 mt-6">
@@ -39,15 +37,6 @@ const Projects = () => {
             <ProjectCard {...project} />
           </FadeIn>
         ))}
-        {isEven ? (
-          <FadeIn delay={0.15 + projects.length * 0.05} yOffset={20} className="col-span-1 sm:col-span-2">
-            <ComingSoonCardWide />
-          </FadeIn>
-        ) : (
-          <FadeIn delay={0.15 + projects.length * 0.05} yOffset={20}>
-            <ComingSoonCard />
-          </FadeIn>
-        )}
       </div>
     </main>
   );

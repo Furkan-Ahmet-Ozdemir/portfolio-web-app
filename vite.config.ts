@@ -70,7 +70,7 @@ function siteFilesPlugin(siteUrl: string): Plugin {
     },
     generateBundle() {
       const lastmod = new Date().toISOString().slice(0, 10);
-      const routes = ["", "projects", "opensource", "blogs", "contact"];
+      const routes = ["", "projects", "experience", "certifications", "contact"];
       const urls = routes.map((route) =>
         route ? `${siteUrl}/${route}` : `${siteUrl}/`,
       );

@@ -5,9 +5,13 @@ import { lazy, Suspense } from "react";
 import QuoteSection from "./components/QuoteSection";
 
 const ProjectSection = lazy(() => import("./components/ProjectSection"));
-const OpenSourceSection = lazy(() => import("./components/OpenSourceSection"));
-const BlogSection = lazy(() => import("./components/BlogSection"));
+const ExperienceSection = lazy(() => import("./components/ExperienceSection"));
+const CredentialsSection = lazy(() => import("./components/CredentialsSection"));
 const Stats = lazy(() => import("./components/Stats"));
+
+const SectionFallback = () => (
+  <div className="h-40 animate-pulse bg-muted/20 rounded-xl" />
+);
 
 const App = () => {
   return (
@@ -18,38 +22,22 @@ const App = () => {
           <FadeIn>
             <SkillSection />
           </FadeIn>
-          <Suspense
-            fallback={
-              <div className="h-40 animate-pulse bg-muted/20 rounded-xl" />
-            }
-          >
+          <Suspense fallback={<SectionFallback />}>
             <FadeIn>
               <ProjectSection />
             </FadeIn>
           </Suspense>
-          <Suspense
-            fallback={
-              <div className="h-40 animate-pulse bg-muted/20 rounded-xl" />
-            }
-          >
+          <Suspense fallback={<SectionFallback />}>
             <FadeIn>
-              <OpenSourceSection />
+              <ExperienceSection />
             </FadeIn>
           </Suspense>
-          <Suspense
-            fallback={
-              <div className="h-40 animate-pulse bg-muted/20 rounded-xl" />
-            }
-          >
+          <Suspense fallback={<SectionFallback />}>
             <FadeIn>
-              <BlogSection />
+              <CredentialsSection />
             </FadeIn>
           </Suspense>
-          <Suspense
-            fallback={
-              <div className="h-40 animate-pulse bg-muted/20 rounded-xl" />
-            }
-          >
+          <Suspense fallback={<SectionFallback />}>
             <FadeIn>
               <Stats />
             </FadeIn>

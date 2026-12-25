@@ -8,8 +8,8 @@ import { siteConfig } from "@/data/site";
 
 const navItems = [
   { href: "/projects", label: "Projects" },
-  { href: "/opensource", label: "Open Source" },
-  { href: "/blogs", label: "Blogs" },
+  { href: "/experience", label: "Experience" },
+  { href: "/certifications", label: "Certifications" },
 ];
 
 const themes = [
@@ -34,7 +34,7 @@ const Navbar = () => {
           onClick={() => setIsOpen(false)}
           className="shrink-0 text-lg font-light tracking-normal text-foreground sm:text-xl hover:opacity-80 transition-opacity"
         >
-          @charanmunur
+          {siteConfig.handle}
         </Link>
 
         {/* Desktop Nav */}

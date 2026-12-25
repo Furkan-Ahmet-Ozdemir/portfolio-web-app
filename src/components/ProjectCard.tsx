@@ -44,17 +44,19 @@ const ProjectCard = ({ name, imgSrc, description, techStack, liveLink, githubLin
 
       <div className="w-full h-px bg-border mt-1" />
 
-      <div className="flex items-center justify-between px-2 pb-2">
-        <a
-          href={liveLink}
-          target="_blank"
-          rel="noreferrer"
-          onClick={(e) => e.stopPropagation()}
-          className="flex items-center gap-1 text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
-        >
-          <BiLink className="w-4 h-4" />
-          <span className="text-[15px] font-extralight">Live</span>
-        </a>
+      <div className={`flex items-center px-2 pb-2 ${liveLink ? "justify-between" : "justify-end"}`}>
+        {liveLink && (
+          <a
+            href={liveLink}
+            target="_blank"
+            rel="noreferrer"
+            onClick={(e) => e.stopPropagation()}
+            className="flex items-center gap-1 text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+          >
+            <BiLink className="w-4 h-4" />
+            <span className="text-[15px] font-extralight">Live</span>
+          </a>
+        )}
         <a
           href={githubLink}
           target="_blank"
