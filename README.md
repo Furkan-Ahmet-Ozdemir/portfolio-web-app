@@ -114,6 +114,8 @@ GITHUB_USERNAME=Furkan-Ahmet-Ozdemir
 2. In repository settings, under **Settings → Pages → Build and deployment → Source**, choose **GitHub Actions**.
 3. Every push to `main`, the scheduled job, and manual runs execute the `.github/workflows/deploy.yml` workflow; the site goes live at `https://<username>.github.io/<repo-name>/`.
 
+The workflow attempts to enable GitHub Pages automatically with GitHub Actions as the source (`enablement: true` in `actions/configure-pages`). If your repository settings require it, enable it manually once under **Settings → Pages → Build and deployment → Source → GitHub Actions** and re-run the workflow.
+
 Workflow permissions: `contents: write` (for committing the data), `pages: write`, and `id-token: write` (for the Pages deployment). You do not need to enable **Read and write permissions** separately in settings; permissions are declared in the workflow file.
 
 ### Custom Domain
