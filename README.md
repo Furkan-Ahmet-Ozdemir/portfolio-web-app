@@ -1,130 +1,130 @@
-# Furkan Ahmet Özdemir — Portfolyo Web Uygulaması
+# Furkan Ahmet Özdemir — Portfolio Web App
 
-Furkan Ahmet Özdemir'in (Software Engineer – Backend Developer) portfolyosu. [CharanMunur/Portfolio](https://github.com/CharanMunur/Portfolio) projesinin tasarımı, düzeni ve animasyonları korunarak **tamamen statik** bir React + TypeScript uygulamasına dönüştürülmüştür. GitHub Pages üzerinde (özel alan adıyla veya `kullanici.github.io/depo-adi` alt yoluyla) çalışacak şekilde yapılandırılmıştır.
+Portfolio of Furkan Ahmet Özdemir (Software Engineer – Backend Developer). Built on the design, layout, and animations of [CharanMunur/Portfolio](https://github.com/CharanMunur/Portfolio) and converted into a **fully static** React + TypeScript application. Configured to run on GitHub Pages, both on a custom domain and from a project subpath (`username.github.io/repo-name`).
 
-İçerikler İngilizce CV'den alınmıştır: deneyimler, eğitim, sertifikalar, yetenekler, iletişim bilgileri ve gerçek GitHub projeleri (`stream-platform`, `go-book-store`, `Laravel-Rent-A-Car`, `Spring-vet`). Site içeriği İngilizce, dokümantasyon Türkçedir.
-
----
-
-## Neler Değişti?
-
-Orijinal projedeki sunucu tarafı ve ücretli/üçüncü taraf bağımlılıklar kaldırıldı, içerik ve bazı bölümler portfolyo sahibine uyarlandı:
-
-- **Kaldırıldı:** Supabase ziyaretçi sayacı ve veritabanı bağlantısı, parmak izi (fingerprint) takibi, Vercel Serverless Functions (`api/`), `vercel.json`, Umami analitik betiği, ilgili ortam değişkenleri ve kullanılmayan bağımlılıklar.
-- **Kaldırıldı:** Ziyaretçi sayacı bileşeni ve `skeleton`, `rim-button`, `mode-toggle`, `separator`, `avatar` gibi kullanılmayan dosyalar.
-- **Kaldırıldı / Değiştirildi:** Orijinal yazarın Açık Kaynak katkıları, blog yazıları, müzik çalar ve parçası, "Stargazer" tanıtım balonu, alıntıları, avatarları, proje görselleri ve sosyal medya bağlantıları kaldırıldı.
-- **Yeni bölümler:** Açık Kaynak → **Experience** (dikey zaman çizelgesi + `/experience`, `/experience/:slug`), Bloglar → **Education & Certifications** (`/certifications`). Proje tanıtım balonu (`ProjectPromo`) gerçek bir projeyi öne çıkarır.
-- **Korundu:** Hero, Teknolojiler, Projeler + detay sayfaları, GitHub Aktivitesi, Alıntılar (`QuoteSection`), İletişim, karanlık/aydınlık/sistem tema desteği, animasyonlar, yönlendirme ve mobil uyumlu düzen.
-- **Yeni:** GitHub verileri ziyaretçi isteklerinde GitHub API'lerine gitmek yerine, GitHub Actions ile 3 saatte bir güncellenen statik `public/data/github.json` dosyasından okunur.
+All site content is in English and comes from the CV: work experience, education, certifications, skills, contact details, and real GitHub projects (`stream-platform`, `go-book-store`, `Laravel-Rent-A-Car`, `Spring-vet`).
 
 ---
 
-## Teknoloji Yığını
+## What Changed?
 
-- **Çatı & Derleme:** React 19, Vite 8, TypeScript
-- **Stil & Arayüz:** Tailwind CSS v4, Radix UI, class-variance-authority
-- **Animasyon:** `motion/react`, `framer-motion`, Lenis (yumuşak kaydırma)
-- **Yönlendirme:** React Router 7
-- **Tema:** `next-themes` (sistem / açık / koyu)
-- **Veri:** Statik GitHub JSON (`public/data/github.json`) + tarayıcıda 3 saatlik önbellek
-- **Paket Yöneticisi:** npm (Node.js >= 22.12)
-- **Dağıtım:** GitHub Actions + GitHub Pages
+Server-side code and paid/third-party dependencies from the original project were removed, and the content and some sections were adapted to the portfolio owner:
 
----
-
-## Rotalar
-
-- `/` — Ana sayfa (Hero, Teknolojiler, Projeler, Experience, Education & Certifications, GitHub Aktivitesi, Alıntı)
-- `/projects` — Tüm projeler
-- `/projects/:slug` — Proje detayı
-- `/experience` — Tüm deneyimler
-- `/experience/:slug` — Deneyim detayı
-- `/certifications` — Eğitim, sertifikalar ve diller
-- `/contact` — İletişim ve sosyal bağlantılar
-
-Tüm rotalar doğrudan açıldığında/yenilendiğinde çalışır: derleme sonrası `dist/404.html` oluşturulur ve GitHub Pages bilinmeyen yollar için bu SPA kabuğunu sunar.
+- **Removed:** Supabase visitor counter and database connection, fingerprint tracking, Vercel Serverless Functions (`api/`), `vercel.json`, Umami analytics script, related environment variables, and unused dependencies.
+- **Removed:** Visitor counter component and unused files such as `skeleton`, `rim-button`, `mode-toggle`, `separator`, and `avatar`.
+- **Removed / Replaced:** The original author's open-source contributions, blog posts, music player and track, "Stargazer" promo popup, quotes, avatars, project images, and social links.
+- **New sections:** Open Source → **Experience** (vertical timeline + `/experience`, `/experience/:slug`); Blogs → **Education & Certifications** (`/certifications`). The project promo popup (`ProjectPromo`) highlights a real project.
+- **Kept:** Hero, Skills, Projects + detail pages, GitHub Activity, Quotes (`QuoteSection`), Contact, dark/light/system theme support, animations, routing, and responsive layout.
+- **New:** GitHub data is no longer fetched from GitHub APIs on each visit; it is read from a static `public/data/github.json` file refreshed every 3 hours by GitHub Actions.
 
 ---
 
-## GitHub Verisi Nasıl Çalışır?
+## Tech Stack
 
-1. `.github/workflows/deploy.yml` her 3 saatte bir (`0 */3 * * *`), `main` dalına yapılan her push'ta ve manuel olarak (`workflow_dispatch`) çalışır.
-2. Zamanlanmış veya manuel çalışmada `node scripts/fetch-github.mjs` çalışır:
-   - Katkı takvimi: `https://github-contributions-api.jogruber.de/v4/<kullanici>?y=last`
-   - Depolar: `https://api.github.com/users/<kullanici>/repos?type=owner&sort=pushed&per_page=100`
-   - Kimlik doğrulama (token/secret) gerektirmez; herkese açık uç noktalar kullanılır.
-   - Kaynaklardan biri başarısız olursa önceki `github.json` içindeki değerler korunur.
-   - İçerik değişmediyse dosyaya dokunulmaz; `generatedAt` gereksiz commit oluşturmayacak şekilde sadece içerik değiştiğinde yenilenir.
-   - Değişiklik varsa iş akışı `public/data/github.json` dosyasını commit'ler (varsayılan `GITHUB_TOKEN` ile yapılan bu push yeni bir iş akışı tetiklemez; derleme ve dağıtım aynı çalışmada devam eder).
-3. Tarayıcı tarafı (`src/lib/githubData.ts`):
-   - `data/github.json` dosyasını `BASE_URL` ile uyumlu şekilde okur; ziyaret başına GitHub API çağrısı yapılmaz.
-   - Veriyi `localStorage` + bellek önbelleğinde **3 saat** boyunca paylaşır; süre dolmadan yeni istek atılmaz.
-   - Yükleme sırasında yer tutucu/animasyon gösterilir; istek başarısız olursa son başarılı önbellek verisi gösterilmeye devam eder.
+- **Framework & Build:** React 19, Vite 8, TypeScript
+- **Styling & UI:** Tailwind CSS v4, Radix UI, class-variance-authority
+- **Animation:** `motion/react`, `framer-motion`, Lenis (smooth scrolling)
+- **Routing:** React Router 7
+- **Theming:** `next-themes` (system / light / dark)
+- **Data:** Static GitHub JSON (`public/data/github.json`) + 3-hour browser cache
+- **Package Manager:** npm (Node.js >= 22.12)
+- **Deployment:** GitHub Actions + GitHub Pages
 
-Yerel olarak veriyi yenilemek için:
+---
+
+## Routes
+
+- `/` — Home (Hero, Skills, Projects, Experience, Education & Certifications, GitHub Activity, Quote)
+- `/projects` — All projects
+- `/projects/:slug` — Project detail
+- `/experience` — All experience entries
+- `/experience/:slug` — Experience detail
+- `/certifications` — Education, certifications, and languages
+- `/contact` — Contact details and social links
+
+Every route works when opened or refreshed directly: the build copies `index.html` to `dist/404.html`, and GitHub Pages serves that SPA shell for unknown paths.
+
+---
+
+## How Does the GitHub Data Work?
+
+1. `.github/workflows/deploy.yml` runs every 3 hours (`0 */3 * * *`), on every push to `main`, and manually (`workflow_dispatch`).
+2. On scheduled or manual runs, `node scripts/fetch-github.mjs` runs:
+   - Contribution calendar: `https://github-contributions-api.jogruber.de/v4/<username>?y=last`
+   - Repositories: `https://api.github.com/users/<username>/repos?type=owner&sort=pushed&per_page=100`
+   - No authentication (token/secret) is required; only public endpoints are used.
+   - If either source fails, the values already in `github.json` are kept.
+   - If the content has not changed, the file is left untouched; `generatedAt` is only refreshed when the content actually changes, so no empty commits are created.
+   - When there is a change, the workflow commits `public/data/github.json` (that push, made with the default `GITHUB_TOKEN`, does not trigger another workflow run; the build and deploy continue in the same run).
+3. Browser side (`src/lib/githubData.ts`):
+   - Reads `data/github.json` using `BASE_URL`; no GitHub API calls are made per visit.
+   - Shares the data between `localStorage` and an in-memory cache for **3 hours**; no new request is made before that expires.
+   - Shows a placeholder/skeleton while loading; if loading fails, the last successful cached data keeps being displayed.
+
+To refresh the data locally:
 
 ```bash
 npm run fetch:github
-# veya belirli bir kullanıcı için:
+# or for a specific user:
 node scripts/fetch-github.mjs --username Furkan-Ahmet-Ozdemir
 ```
 
-Kullanıcı adı çözümleme sırası: `--username` → `GITHUB_USERNAME` ortam değişkeni → mevcut `github.json` içindeki `username`. İş akışında `vars.GITHUB_USERNAME` tanımlı değilse depo sahibi (`github.repository_owner`) kullanılır.
+Username resolution order: `--username` → `GITHUB_USERNAME` environment variable → `username` already in `github.json`. In the workflow, if `vars.GITHUB_USERNAME` is not set, the repository owner (`github.repository_owner`) is used.
 
 ---
 
-## Yerel Geliştirme
+## Local Development
 
-### Ön Koşullar
+### Prerequisites
 
-- [Node.js](https://nodejs.org) 22.12 veya üzeri (npm ile birlikte gelir)
+- [Node.js](https://nodejs.org) 22.12 or newer (npm is included)
 
-### Kurulum
+### Setup
 
 ```bash
 npm install
 npm run dev       # http://localhost:5173
 ```
 
-Diğer komutlar:
+Other commands:
 
 ```bash
 npm run build         # tsc -b && vite build → dist/
-npm run preview       # dist/ önizlemesi
+npm run preview       # preview dist/
 npm run lint          # ESLint
-npm run fetch:github  # GitHub verisini güncelle
+npm run fetch:github  # refresh GitHub data
 ```
 
-Ortam değişkeni zorunlu değildir. İsteğe bağlı olarak `.env` veya `.env.local` dosyasında şunları tanımlayabilirsiniz:
+No environment variables are required. Optionally, define these in `.env` or `.env.local`:
 
 ```env
-# Alt yol öneki (varsayılan: derlemede CNAME yoksa /<depo-adi>, varsa /)
+# Subpath prefix (default: /<repo-name> at build time if there is no CNAME, otherwise /)
 VITE_BASE_PATH=/portfolio-web-app
-# Kanonik/OG/sitemap adresi (varsayılan: CNAME'den veya GitHub deposundan türetilir)
-VITE_SITE_URL=https://ornek.com
-# fetch:github için kullanıcı adı
+# Canonical/OG/sitemap URL (default: derived from CNAME or the GitHub repository)
+VITE_SITE_URL=https://example.com
+# Username for fetch:github
 GITHUB_USERNAME=Furkan-Ahmet-Ozdemir
 ```
 
 ---
 
-## GitHub Pages'e Dağıtım
+## Deploying to GitHub Pages
 
-1. Depoyu GitHub'a push edin (`main` dalı).
-2. Depo ayarlarında **Settings → Pages → Build and deployment → Source** olarak **GitHub Actions** seçin.
-3. `main` dalına yapılan her push, zamanlanmış görev ve manuel tetikleme `.github/workflows/deploy.yml` iş akışını çalıştırır; site `https://<kullanici>.github.io/<depo-adi>/` adresinde yayınlanır.
+1. Push the repository to GitHub (`main` branch).
+2. In repository settings, under **Settings → Pages → Build and deployment → Source**, choose **GitHub Actions**.
+3. Every push to `main`, the scheduled job, and manual runs execute the `.github/workflows/deploy.yml` workflow; the site goes live at `https://<username>.github.io/<repo-name>/`.
 
-İş akışı izinleri: `contents: write` (veri commit'i için), `pages: write`, `id-token: write` (Pages dağıtımı için). Ayarlarda **Read and write permissions** ayrıca açmanız gerekmez; izinler iş akışı dosyasında tanımlıdır.
+Workflow permissions: `contents: write` (for committing the data), `pages: write`, and `id-token: write` (for the Pages deployment). You do not need to enable **Read and write permissions** separately in settings; permissions are declared in the workflow file.
 
-### Özel Alan Adı (Custom Domain)
+### Custom Domain
 
-1. Alan adınızı `public/CNAME` dosyasına tek satır olarak yazın (örn. `ornek.com` veya `www.ornek.com`).
-2. DNS kayıtlarınızı GitHub Pages'e yönlendirin (apex alan adı için `A` kayıtları: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`; `www` için `CNAME` → `<kullanici>.github.io`).
-3. Depo **Settings → Pages** bölümünde alan adını girin ve **Enforce HTTPS** seçeneğini etkinleştirin.
+1. Add your domain as a single line in `public/CNAME` (for example `example.com` or `www.example.com`).
+2. Point your DNS records to GitHub Pages (for an apex domain use `A` records `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`; for `www` use a `CNAME` record pointing to `<username>.github.io`).
+3. Enter the domain under repository **Settings → Pages** and enable **Enforce HTTPS**.
 
-`public/CNAME` bulunduğunda `vite.config.ts` taban yolu otomatik olarak `/` yapar, kanonik adres ve `sitemap.xml`/`robots.txt` için site adresini `https://<CNAME>` olarak türetir. Alt yol yerine özel alan adı kullanıldığında `VITE_BASE_PATH` / `VITE_SITE_URL` ayarlamanız gerekmez. `VITE_BASE_PATH` veya `VITE_SITE_URL` tanımlıysa CNAME'den türetilen değerlerin yerine geçer.
+When `public/CNAME` exists, `vite.config.ts` automatically sets the base path to `/` and derives the site URL for the canonical link, `sitemap.xml`, and `robots.txt` from `https://<CNAME>`. With a custom domain instead of a subpath, you do not need to set `VITE_BASE_PATH` / `VITE_SITE_URL`. If either variable is explicitly set, it takes precedence over the value derived from `CNAME`.
 
-Yerel derlemede alt yol davranışını test etmek için:
+To test the subpath behavior in a local build:
 
 ```powershell
 $env:GITHUB_REPOSITORY = "Furkan-Ahmet-Ozdemir/portfolio-web-app"; npm run build
@@ -132,75 +132,75 @@ $env:GITHUB_REPOSITORY = "Furkan-Ahmet-Ozdemir/portfolio-web-app"; npm run build
 
 ---
 
-## Proje Yapısı
+## Project Structure
 
 ```
 .
-├── .github/workflows/deploy.yml # 3 saatlik veri yenileme + derleme + Pages dağıtımı
+├── .github/workflows/deploy.yml # 3-hour data refresh + build + Pages deploy
 ├── public/
-│   ├── CNAME                    # (İsteğe bağlı) özel alan adı
-│   ├── data/github.json         # Üretilen statik GitHub verisi (otomatik commit edilir)
-│   ├── Furkan-Ahmet-Ozdemir-CV.pdf # Hero'daki "Resume" bağlantısı
+│   ├── CNAME                    # (Optional) custom domain
+│   ├── data/github.json         # Generated static GitHub data (committed automatically)
+│   ├── Furkan-Ahmet-Ozdemir-CV.pdf # "Resume" link in the Hero
 │   ├── images/                  # avatar.jpg, og-image.png
-│   ├── projects/                # Proje kapak görselleri
-│   ├── social/                  # Sosyal medya ikonları
-│   ├── tech/                    # Teknoloji ikonları
+│   ├── projects/                # Project cover images
+│   ├── social/                  # Social icons
+│   ├── tech/                    # Technology icons
 │   └── favicon.svg
 ├── scripts/
-│   └── fetch-github.mjs         # Statik GitHub verisi toplayıcı (token gerektirmez)
+│   └── fetch-github.mjs         # Static GitHub data collector (no token required)
 ├── src/
 │   ├── components/
-│   │   ├── ui/                  # Radix + CVA tabanlı temel bileşenler
+│   │   ├── ui/                  # Radix + CVA based primitives
 │   │   ├── helpers/             # FadeIn, TechIcon, SocialIcon, ScrollToTop, SmoothScroll, SkillRow, CompanyMark, ...
-│   │   └── *.tsx                # Hero, Navbar, Stats, GitHubStars, Footer, Projeler, Experience, Sertifikalar, ...
-│   ├── data/                    # Portfolyo içeriği (projects, experience, credentials, tech, socials, quote, site)
+│   │   └── *.tsx                # Hero, Navbar, Stats, GitHubStars, Footer, Projects, Experience, Credentials, ...
+│   ├── data/                    # Portfolio content (projects, experience, credentials, tech, socials, quote, site)
 │   ├── hooks/useGitHubActivity.ts
 │   ├── lib/
-│   │   ├── asset.ts             # BASE_URL uyumlu varlık yolu çözücü
-│   │   ├── githubData.ts        # Statik JSON okuyucu, 3 saatlik önbellek, eski veriye düşüş
+│   │   ├── asset.ts             # BASE_URL-aware asset path resolver
+│   │   ├── githubData.ts        # Static JSON reader, 3-hour cache, stale fallback
 │   │   ├── motionVariants.ts
 │   │   └── utils.ts
-│   ├── pages/                   # Rota sayfaları (Projects, ProjectDetail, Experience, ExperienceDetail, Credentials, Contact, NotFound)
+│   ├── pages/                   # Route pages (Projects, ProjectDetail, Experience, ExperienceDetail, Credentials, Contact, NotFound)
 │   ├── providers/theme-provider.tsx
 │   ├── App.tsx
-│   ├── main.tsx                 # BrowserRouter (basename = BASE_URL) ve rotalar
-│   └── index.css                # Tema değişkenleri, animasyonlar, tipografi
-├── vite.config.ts               # base, site URL, robots/sitemap, 404.html kopyalama
-├── index.html                   # Meta etiketleri (%SITE_URL%, %BASE_URL%)
-├── rules.md                     # Tasarım/mimari kuralları (orijinal şablondan)
-├── LICENSE                      # Apache-2.0 (bu depo)
-└── LICENSE-MIT                  # Orijinal projenin MIT lisansı
+│   ├── main.tsx                 # BrowserRouter (basename = BASE_URL) and routes
+│   └── index.css                # Theme tokens, animations, typography
+├── vite.config.ts               # base, site URL, robots/sitemap, 404.html copy
+├── index.html                   # Meta tags (%SITE_URL%, %BASE_URL%)
+├── rules.md                     # Design/architecture guidelines (from the original template)
+├── LICENSE                      # Apache-2.0 (this repository)
+└── LICENSE-MIT                  # MIT license of the original project
 ```
 
 ---
 
-## İçerik Özelleştirme
+## Content Customization
 
-| Ne? | Nerede? |
+| What? | Where? |
 | --- | --- |
-| İsim, biyografi, avatar, etiketler, sosyal ikonlar | `src/components/Hero.tsx`, `src/data/socials.ts` |
-| Site geneli bilgiler (isim, kullanıcı adı, e-posta, telefon, konum, CV yolu) | `src/data/site.ts` |
-| Navbar kullanıcı adı (`@furkanahmetozdemir`) ve footer ismi | `src/components/Navbar.tsx`, `src/components/Footer.tsx` |
-| Sayfa başlığı, açıklama, anahtar kelimeler, OG/Twitter etiketleri | `index.html` |
-| Projeler ve görselleri | `src/data/projects.ts`, `public/projects/` |
-| İş deneyimleri | `src/data/experience.ts` |
-| Eğitim, sertifikalar ve diller | `src/data/credentials.ts`, `src/components/CredentialsGroups.tsx` |
-| Teknolojiler ve ikonları | `src/data/tech.ts`, `public/tech/` |
-| Alıntılar | `src/data/quote.ts`, `src/components/QuoteSection.tsx` |
-| GitHub kullanıcısı (veri) | `GITHUB_USERNAME` depo değişkeni veya `node scripts/fetch-github.mjs --username <kullanici>` |
-| Yıldız sayısı gösterilen depo | `src/data/site.ts` (`githubRepo`) |
-| Proje tanıtım balonu | `src/components/ProjectPromo.tsx` |
-| CV dosyası | `public/Furkan-Ahmet-Ozdemir-CV.pdf`, `src/data/site.ts` (`resume`) |
-| Özel alan adı | `public/CNAME` |
+| Name, bio, avatar, labels, social icons | `src/components/Hero.tsx`, `src/data/socials.ts` |
+| Site-wide details (name, handle, email, phone, location, CV path) | `src/data/site.ts` |
+| Navbar handle (`@furkanahmetozdemir`) and footer name | `src/components/Navbar.tsx`, `src/components/Footer.tsx` |
+| Page title, description, keywords, OG/Twitter tags | `index.html` |
+| Projects and their images | `src/data/projects.ts`, `public/projects/` |
+| Work experience | `src/data/experience.ts` |
+| Education, certifications, and languages | `src/data/credentials.ts`, `src/components/CredentialsGroups.tsx` |
+| Skills and their icons | `src/data/tech.ts`, `public/tech/` |
+| Quotes | `src/data/quote.ts`, `src/components/QuoteSection.tsx` |
+| GitHub user (data) | `GITHUB_USERNAME` repository variable or `node scripts/fetch-github.mjs --username <user>` |
+| Repository whose star count is shown | `src/data/site.ts` (`githubRepo`) |
+| Project promo popup | `src/components/ProjectPromo.tsx` |
+| CV file | `public/Furkan-Ahmet-Ozdemir-CV.pdf`, `src/data/site.ts` (`resume`) |
+| Custom domain | `public/CNAME` |
 
-Notlar:
+Notes:
 
-- `src/data/*.ts` içindeki görsel yolları `/projects/...`, `/tech/...` gibi kök-göreli yazılabilir; `TechIcon`, `SocialIcon`, `ProjectCard`, `ProjectDetail`, `ExperienceDetail`, `ProjectPromo` ve diğer bileşenler bunları `assetUrl()` (`src/lib/asset.ts`) ile `BASE_URL` ön ekiyle çözer. Yeni bir bileşende statik dosya kullanırken `assetUrl()` kullanın; `next-themes` vb. tarafından üretilen dış URL'ler için gerekmez.
-- Rota bağlantıları için `<a href="/...">` yerine React Router'ın `<Link to="/...">` bileşenini kullanın; aksi hâlde alt yol dağıtımında bağlantılar bozulur.
-- `public/CNAME` ekledikten sonra `index.html` içindeki `%SITE_URL%` ve `%BASE_URL%` yer tutucuları derlemede otomatik doldurulur.
+- Image paths in `src/data/*.ts` can be root-relative such as `/projects/...` or `/tech/...`; components like `TechIcon`, `SocialIcon`, `ProjectCard`, `ProjectDetail`, `ExperienceDetail`, and `ProjectPromo` resolve them with `assetUrl()` (`src/lib/asset.ts`), which prepends `BASE_URL`. Use `assetUrl()` whenever you reference a static file in a new component; it is not needed for external URLs generated by `next-themes` and similar libraries.
+- For route links, use React Router's `<Link to="/...">` instead of `<a href="/...">`; otherwise links break on subpath deployments.
+- After adding `public/CNAME`, the `%SITE_URL%` and `%BASE_URL%` placeholders in `index.html` are filled in automatically at build time.
 
 ---
 
-## Lisans ve Atıf
+## License and Attribution
 
-Bu proje [CharanMunur/Portfolio](https://github.com/CharanMunur/Portfolio) deposundan türetilmiştir. Orijinal proje **MIT** lisansı altındadır; telif bildirimi `LICENSE-MIT` dosyasında korunmuştur. Bu depodaki özgün değişiklikler **Apache-2.0** (`LICENSE`) altında sunulur.
+This project is derived from [CharanMunur/Portfolio](https://github.com/CharanMunur/Portfolio). The original project is licensed under the **MIT** license, and its copyright notice is kept in the `LICENSE-MIT` file. Original changes in this repository are released under **Apache-2.0** (`LICENSE`).
