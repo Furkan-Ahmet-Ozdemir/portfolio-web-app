@@ -140,7 +140,7 @@ $env:GITHUB_REPOSITORY = "Furkan-Ahmet-Ozdemir/portfolio-web-app"; npm run build
 .
 ├── .github/workflows/deploy.yml # 3-hour data refresh + build + Pages deploy
 ├── public/
-│   ├── CNAME                    # (Optional) custom domain
+│   ├── CNAME                    # Custom domain (faozdemir.com.tr) — base path becomes /
 │   ├── data/github.json         # Generated static GitHub data (committed automatically)
 │   ├── Furkan-Ahmet-Ozdemir-CV.pdf # "Resume" link in the Hero
 │   ├── images/                  # avatar.jpg, og-image.png
