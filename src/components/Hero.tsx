@@ -55,7 +55,7 @@ const Hero = () => {
                   key={name}
                   href={href}
                   target={href.startsWith("mailto:") ? undefined : "_blank"}
-                  rel={href.startsWith("mailto:") ? undefined : "noreferrer"}
+                  rel={href.startsWith("mailto:") ? undefined : "me noreferrer"}
                   aria-label={name}
                   className="border-0 hover:opacity-80 transition-opacity"
                 >

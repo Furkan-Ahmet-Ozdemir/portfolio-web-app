@@ -9,7 +9,7 @@ const Footer = () => {
           <a
             href={siteConfig.githubUrl}
             target="_blank"
-            rel="noreferrer"
+            rel="me noreferrer"
             className="text-base font-light tracking-tight text-foreground transition-opacity hover:opacity-70"
           >
             {siteConfig.name}

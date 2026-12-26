@@ -53,7 +53,7 @@ const Contact = () => {
                 <a
                   href={social.href}
                   target={isMail ? undefined : "_blank"}
-                  rel={isMail ? undefined : "noreferrer"}
+                  rel={isMail ? undefined : "me noreferrer"}
                   className="group flex items-center justify-between rounded-xl bg-card p-3 md:p-4 transition-all hover:bg-muted"
                 >
                   <div className="flex items-center gap-2.5 md:gap-4 min-w-0">
