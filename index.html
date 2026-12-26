@@ -6,29 +6,58 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!-- Primary Meta Tags -->
-    <title>Furkan Ahmet Özdemir | Software Engineer – Backend Developer</title>
-    <meta name="title" content="Furkan Ahmet Özdemir | Software Engineer – Backend Developer" />
-    <meta name="description" content="Portfolio of Furkan Ahmet Özdemir — Software Engineer and Backend Developer building scalable systems with Java, Spring Boot, Kafka, PostgreSQL, and cloud services." />
-    <meta name="keywords" content="Furkan Ahmet Özdemir, Portfolio, Software Engineer, Backend Developer, Java, Spring Boot, Kotlin, Kafka, GraphQL, Microservices, PostgreSQL, Redis, AWS, Docker" />
+    <title>%SEO_TITLE%</title>
+    <meta name="title" content="%SEO_TITLE%" />
+    <meta name="description" content="%SEO_DESCRIPTION%" id="meta-description" />
+    <meta name="keywords" content="%SEO_KEYWORDS%" />
     <meta name="author" content="Furkan Ahmet Özdemir" />
-    <link rel="canonical" href="%SITE_URL%/" />
+    <meta name="robots" content="%SEO_ROBOTS%" id="meta-robots" />
+    <link rel="canonical" href="%SEO_CANONICAL%" id="link-canonical" />
 
     <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="%SITE_URL%/" />
-    <meta property="og:title" content="Furkan Ahmet Özdemir | Software Engineer – Backend Developer" />
-    <meta property="og:description" content="Portfolio of Furkan Ahmet Özdemir — Software Engineer and Backend Developer building scalable systems with Java, Spring Boot, Kafka, PostgreSQL, and cloud services." />
-    <meta property="og:image" content="%SITE_URL%/images/og-image.png" />
+    <meta property="og:type" content="%SEO_OG_TYPE%" id="meta-og-type" />
+    <meta property="og:site_name" content="Furkan Ahmet Özdemir — Portfolio" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="%SEO_CANONICAL%" id="meta-og-url" />
+    <meta property="og:title" content="%SEO_TITLE%" id="meta-og-title" />
+    <meta property="og:description" content="%SEO_DESCRIPTION%" id="meta-og-description" />
+    <meta property="og:image" content="%SITE_URL%/images/og-image.png" id="meta-og-image" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Furkan Ahmet Özdemir — Software Engineer and Backend Developer" />
 
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="%SITE_URL%/" />
-    <meta property="twitter:title" content="Furkan Ahmet Özdemir | Software Engineer – Backend Developer" />
-    <meta property="twitter:description" content="Portfolio of Furkan Ahmet Özdemir — Software Engineer and Backend Developer building scalable systems with Java, Spring Boot, Kafka, PostgreSQL, and cloud services." />
-    <meta property="twitter:image" content="%SITE_URL%/images/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="%SEO_CANONICAL%" id="meta-twitter-url" />
+    <meta name="twitter:title" content="%SEO_TITLE%" id="meta-twitter-title" />
+    <meta name="twitter:description" content="%SEO_DESCRIPTION%" id="meta-twitter-description" />
+    <meta name="twitter:image" content="%SITE_URL%/images/og-image.png" id="meta-twitter-image" />
+    <meta name="twitter:image:alt" content="Furkan Ahmet Özdemir — Software Engineer and Backend Developer" />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json" id="seo-jsonld">%SEO_JSONLD%</script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <main>
+        <h1>Furkan Ahmet Özdemir — Software Engineer &amp; Backend Developer</h1>
+        <p>
+          Portfolio of Furkan Ahmet Özdemir (Furkan Özdemir), a Software Engineer
+          and Backend Developer with 2+ years of production experience building
+          scalable backend systems with Java, Spring Boot, Kotlin, Kafka, and
+          cloud services.
+        </p>
+        <p>
+          Explore <a href="%BASE_URL%projects/">Projects</a>,
+          <a href="%BASE_URL%certifications/">Education &amp; Certifications</a>,
+          or <a href="%BASE_URL%contact/">get in touch</a>. You can also find
+          Furkan on <a href="https://github.com/Furkan-Ahmet-Ozdemir">GitHub</a>
+          and <a href="https://www.linkedin.com/in/furkan-ahmet-ozdemir/">LinkedIn</a>.
+        </p>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -2,7 +2,8 @@
 /**
  * Fetch public GitHub activity data without authentication and write it to
  * `public/data/github.json`. The scheduled GitHub Actions workflow runs this
- * every 3 hours, and only commits when the fetched content actually changes.
+ * once a day at 10:00 Türkiye time (07:00 UTC), and only commits when the
+ * fetched content actually changes.
  *
  * Usage:
  *   node scripts/fetch-github.mjs --username <login>

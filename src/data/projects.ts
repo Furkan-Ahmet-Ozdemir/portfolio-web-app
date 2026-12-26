@@ -1,4 +1,4 @@
-import { tech, type TechItem } from "@/data/tech";
+import { tech, type TechItem } from "./tech";
 
 export interface Project {
   name: string;
@@ -11,6 +11,10 @@ export interface Project {
   about: string;
   features: string[];
 }
+
+/** URL slug used by `/projects/:slug` links and static SEO pages. */
+export const projectSlug = (name: string): string =>
+  name.toLowerCase().replace(/\s+/g, "-");
 
 export const projects: Project[] = [
   {

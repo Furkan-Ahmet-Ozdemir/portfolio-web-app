@@ -1,13 +1,13 @@
 import { LuGithub } from "react-icons/lu";
 import { BiLink } from "react-icons/bi";
 import TechIcon from "./helpers/TechIcon";
-import type { Project } from "@/data/projects";
+import { projectSlug, type Project } from "@/data/projects";
 import { useNavigate } from "react-router-dom";
 import { assetUrl } from "@/lib/asset";
 
 const ProjectCard = ({ name, imgSrc, description, techStack, liveLink, githubLink }: Project) => {
   const navigate = useNavigate();
-  const slug = `/projects/${name.toLowerCase().replace(/\s+/g, "-")}`;
+  const slug = `/projects/${projectSlug(name)}`;
 
   return (
     <div

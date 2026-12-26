@@ -12,6 +12,7 @@ import ExperienceDetail from "./pages/ExperienceDetail.tsx";
 import Credentials from "./pages/Credentials.tsx";
 import Contact from "./pages/Contact.tsx";
 import Navbar from "./components/Navbar.tsx";
+import RouteSeo from "./components/RouteSeo.tsx";
 import ScrollToTop from "./components/helpers/ScrollToTop.tsx";
 import SmoothScroll from "./components/helpers/SmoothScroll.tsx";
 import Footer from "./components/Footer.tsx";
@@ -31,6 +32,7 @@ createRoot(document.getElementById("root")!).render(
       <TooltipProvider delayDuration={200}>
         <SmoothScroll>
           <BrowserRouter basename={routerBasename || undefined}>
+            <RouteSeo />
             <ScrollToTop />
             <div className="flex flex-col min-h-screen bg-background text-foreground">
               <Navbar />

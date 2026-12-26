@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { projects } from "@/data/projects";
+import { projectSlug, projects } from "@/data/projects";
 import { ChevronLeft } from "lucide-react";
 import { LuGithub } from "react-icons/lu";
 import { BiLink } from "react-icons/bi";
@@ -13,9 +13,7 @@ import NotFound from "./NotFound";
 const ProjectDetail = () => {
   const navigate = useNavigate();
   const { slug } = useParams();
-  const project = projects.find(
-    (p) => p.name.toLowerCase().replace(/\s+/g, "-") === slug,
-  );
+  const project = projects.find((p) => projectSlug(p.name) === slug);
 
   if (!project) {
     return <NotFound />;

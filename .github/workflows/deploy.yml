@@ -4,9 +4,10 @@ on:
   push:
     branches: [main]
   schedule:
-    # Every 3 hours (UTC). Fetches fresh public GitHub data, commits it only
-    # when it changed, then builds and deploys the static site.
-    - cron: "0 */3 * * *"
+    # Daily at 10:00 Türkiye time (UTC+3), which is 07:00 UTC. Fetches fresh
+    # public GitHub data, commits it only when it changed, then builds and
+    # deploys the static site.
+    - cron: "0 7 * * *"
   workflow_dispatch:
 
 permissions:
@@ -62,6 +63,9 @@ jobs:
           # path and site URL from public/CNAME and the repository name.
           VITE_BASE_PATH: ${{ vars.VITE_BASE_PATH }}
           VITE_SITE_URL: ${{ vars.VITE_SITE_URL }}
+          # Optional search-engine ownership verification (meta tag values).
+          GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
+          BING_SITE_VERIFICATION: ${{ vars.BING_SITE_VERIFICATION }}
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5

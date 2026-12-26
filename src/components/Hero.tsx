@@ -72,7 +72,7 @@ const Hero = () => {
         </motion.div>
 
         <motion.div variants={itemVariants} className="space-y-5 sm:space-y-6">
-          <h1 className="max-w-full text-[1.7rem] font-normal tracking-tight leading-tight sm:text-[2.05rem] md:text-[2.15rem]">
+          <p className="max-w-full text-[1.7rem] font-normal tracking-tight leading-tight sm:text-[2.05rem] md:text-[2.15rem]">
             <span style={{ display: "inline-grid" }}>
               <span style={{ visibility: "hidden", gridArea: "1/1" }} aria-hidden>
                 {LABELS.reduce((a, b) => (a.length >= b.length ? a : b))}
@@ -94,7 +94,7 @@ const Hero = () => {
             <span className="text-[0.85em] font-light text-muted-foreground sm:text-[0.90em]">
               building scalable backend systems with Java &amp; Spring Boot
             </span>
-          </h1>
+          </p>
           <p className="text-base font-light leading-7 text-muted-foreground sm:text-lg sm:leading-8">
             Software Engineer with 2+ years of production experience, currently
             building high-availability backend services and GraphQL APIs at

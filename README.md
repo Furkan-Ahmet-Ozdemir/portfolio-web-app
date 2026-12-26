@@ -13,9 +13,10 @@ Server-side code and paid/third-party dependencies from the original project wer
 - **Removed:** Supabase visitor counter and database connection, fingerprint tracking, Vercel Serverless Functions (`api/`), `vercel.json`, Umami analytics script, related environment variables, and unused dependencies.
 - **Removed:** Visitor counter component and unused files such as `skeleton`, `rim-button`, `mode-toggle`, `separator`, and `avatar`.
 - **Removed / Replaced:** The original author's open-source contributions, blog posts, music player and track, the "Stargazer" promo popup (and the bottom-right project promo popup), quotes, avatars, project images, and social links.
-- **New sections:** Open Source → **Experience** (vertical timeline + `/experience`, `/experience/:slug`); Blogs → **Education & Certifications** (`/certifications`).
+- **New sections:** Open Source → **Experience** (vertical timeline + `/experience`, `/experience/:slug`); Blogs → **Education & Certifications** (`/certifications`). The Experience section is currently hidden from the homepage and navbar (routes and data are kept for later, marked `noindex`, and excluded from the sitemap).
 - **Kept:** Hero, Skills, Projects + detail pages, GitHub Activity, Quotes (`QuoteSection`), Contact, dark/light/system theme support, animations, routing, and responsive layout.
-- **New:** GitHub data is no longer fetched from GitHub APIs on each visit; it is read from a static `public/data/github.json` file refreshed every 3 hours by GitHub Actions.
+- **New:** GitHub data is no longer fetched from GitHub APIs on each visit; it is read from a static `public/data/github.json` file refreshed daily at 10:00 Türkiye time (07:00 UTC) by GitHub Actions.
+- **New:** SEO metadata and structured data are generated per route at build time (`src/seo/routes.ts`); see [SEO](#seo).
 
 ---
 
@@ -26,7 +27,7 @@ Server-side code and paid/third-party dependencies from the original project wer
 - **Animation:** `motion/react`, `framer-motion`, Lenis (smooth scrolling)
 - **Routing:** React Router 7
 - **Theming:** `next-themes` (system / light / dark)
-- **Data:** Static GitHub JSON (`public/data/github.json`) + 3-hour browser cache
+- **Data:** Static GitHub JSON (`public/data/github.json`, refreshed daily) + 3-hour browser cache
 - **Package Manager:** npm (Node.js >= 22.12)
 - **Deployment:** GitHub Actions + GitHub Pages
 
@@ -34,21 +35,21 @@ Server-side code and paid/third-party dependencies from the original project wer
 
 ## Routes
 
-- `/` — Home (Hero, Skills, Projects, Experience, Education & Certifications, GitHub Activity, Quote)
+- `/` — Home (Hero, Skills, Projects, Education & Certifications, GitHub Activity, Quote)
 - `/projects` — All projects
 - `/projects/:slug` — Project detail
-- `/experience` — All experience entries
-- `/experience/:slug` — Experience detail
+- `/experience` — All experience entries (kept for later; currently hidden and `noindex`)
+- `/experience/:slug` — Experience detail (kept for later; currently hidden and `noindex`)
 - `/certifications` — Education, certifications, and languages
 - `/contact` — Contact details and social links
 
-Every route works when opened or refreshed directly: the build copies `index.html` to `dist/404.html`, and GitHub Pages serves that SPA shell for unknown paths.
+The build generates a static HTML file for every route (for example `projects/index.html` and `projects/stream-platform/index.html`) with its own title, description, canonical URL, Open Graph/Twitter tags, and JSON-LD. GitHub Pages serves those files directly for deep links and refreshes. Unknown paths fall back to `404.html` (served with a 404 status), where the client-side router renders the NotFound page.
 
 ---
 
 ## How Does the GitHub Data Work?
 
-1. `.github/workflows/deploy.yml` runs every 3 hours (`0 */3 * * *`), on every push to `main`, and manually (`workflow_dispatch`).
+1. `.github/workflows/deploy.yml` runs once a day at 10:00 Türkiye time (`0 7 * * *` UTC), on every push to `main`, and manually (`workflow_dispatch`).
 2. On scheduled or manual runs, `node scripts/fetch-github.mjs` runs:
    - Contribution calendar: `https://github-contributions-api.jogruber.de/v4/<username>?y=last`
    - Repositories: `https://api.github.com/users/<username>/repos?type=owner&sort=pushed&per_page=100`
@@ -104,6 +105,9 @@ VITE_BASE_PATH=/portfolio-web-app
 VITE_SITE_URL=https://example.com
 # Username for fetch:github
 GITHUB_USERNAME=Furkan-Ahmet-Ozdemir
+# Optional search-engine verification meta tag values
+VITE_GOOGLE_SITE_VERIFICATION=
+VITE_BING_SITE_VERIFICATION=
 ```
 
 ---
@@ -126,6 +130,18 @@ Workflow permissions: `contents: write` (for committing the data), `pages: write
 
 When `public/CNAME` exists, `vite.config.ts` automatically sets the base path to `/` and derives the site URL for the canonical link, `sitemap.xml`, and `robots.txt` from `https://<CNAME>`. With a custom domain instead of a subpath, you do not need to set `VITE_BASE_PATH` / `VITE_SITE_URL`. If either variable is explicitly set, it takes precedence over the value derived from `CNAME`.
 
+---
+
+## SEO
+
+- **Static per-route HTML:** `vite.config.ts` writes `index.html` plus a folder per route (for example `dist/projects/index.html`, `dist/certifications/index.html`, `dist/projects/<slug>/index.html`) with route-specific `<title>`, meta description, canonical URL, Open Graph/Twitter tags, and JSON-LD. `src/components/RouteSeo.tsx` keeps these tags in sync during client-side navigation.
+- **Structured data:** `src/seo/routes.ts` generates a schema.org `@graph` with `Person`, `WebSite`, `ProfilePage`/`WebPage`/`CollectionPage`/`ContactPage`, and `BreadcrumbList` entries. `Person.alternateName` includes `Furkan Özdemir`, `Ahmet Özdemir`, and ASCII variants; `sameAs` links the GitHub and LinkedIn profiles.
+- **Name variants in metadata:** The homepage title/description target **Furkan Ahmet Özdemir** and **Furkan Özdemir**; other pages repeat the full name in their titles and descriptions. "Ahmet Özdemir" is covered by the full-name substring, `alternateName`, and meta keywords.
+- **Sitemap and robots:** `sitemap.xml` lists every indexable route (home, projects and project details, certifications, contact) with trailing-slash URLs matching the generated pages. Hidden Experience routes are excluded from the sitemap and marked `noindex, follow` until the section is re-enabled in `src/seo/routes.ts`.
+- **Search engine verification:** Add the verification token from Google Search Console as the repository variable `GOOGLE_SITE_VERIFICATION` (and/or Bing's token as `BING_SITE_VERIFICATION`). The workflow passes both to the build, which injects the corresponding `<meta>` tag. For local builds, define `VITE_GOOGLE_SITE_VERIFICATION` / `VITE_BING_SITE_VERIFICATION` in `.env.local`.
+- **After deploying:** In Google Search Console add the `faozdemir.com.tr` property, verify it (meta tag above or a DNS TXT record), submit `https://faozdemir.com.tr/sitemap.xml`, and use URL Inspection to request indexing for the homepage and main pages. Do the same in Bing Webmaster Tools (it can import from Search Console). Make sure the LinkedIn and GitHub profiles link to the site, and keep HTTPS enforced in GitHub Pages settings.
+- **Reality check:** The site can be fully crawlable, but ranking first for a common name like "Ahmet Özdemir" is not guaranteed and depends on competition, Search Console status, backlinks, and HTTPS. For the less common full name "Furkan Ahmet Özdemir", the unique domain plus `Person` structured data and profile `sameAs` links give the best chance.
+
 To test the subpath behavior in a local build:
 
 ```powershell
@@ -138,7 +154,7 @@ $env:GITHUB_REPOSITORY = "Furkan-Ahmet-Ozdemir/portfolio-web-app"; npm run build
 
 ```
 .
-├── .github/workflows/deploy.yml # 3-hour data refresh + build + Pages deploy
+├── .github/workflows/deploy.yml # daily 10:00 TRT data refresh + build + Pages deploy
 ├── public/
 │   ├── CNAME                    # Custom domain (faozdemir.com.tr) — base path becomes /
 │   ├── data/github.json         # Generated static GitHub data (committed automatically)
@@ -153,7 +169,7 @@ $env:GITHUB_REPOSITORY = "Furkan-Ahmet-Ozdemir/portfolio-web-app"; npm run build
 │   ├── components/
 │   │   ├── ui/                  # Radix + CVA based primitives
 │   │   ├── helpers/             # FadeIn, TechIcon, SocialIcon, ScrollToTop, SmoothScroll, SkillRow, CompanyMark, ...
-│   │   └── *.tsx                # Hero, Navbar, Stats, GitHubStars, Footer, Projects, Experience, Credentials, ...
+│   │   └── *.tsx                # Hero, Navbar, RouteSeo, Stats, GitHubStars, Footer, ...
 │   ├── data/                    # Portfolio content (projects, experience, credentials, tech, socials, quote, site)
 │   ├── hooks/useGitHubActivity.ts
 │   ├── lib/
@@ -163,11 +179,12 @@ $env:GITHUB_REPOSITORY = "Furkan-Ahmet-Ozdemir/portfolio-web-app"; npm run build
 │   │   └── utils.ts
 │   ├── pages/                   # Route pages (Projects, ProjectDetail, Experience, ExperienceDetail, Credentials, Contact, NotFound)
 │   ├── providers/theme-provider.tsx
+│   ├── seo/routes.ts            # Per-route titles, descriptions, JSON-LD, sitemap settings
 │   ├── App.tsx
 │   ├── main.tsx                 # BrowserRouter (basename = BASE_URL) and routes
 │   └── index.css                # Theme tokens, animations, typography
-├── vite.config.ts               # base, site URL, robots/sitemap, 404.html copy
-├── index.html                   # Meta tags (%SITE_URL%, %BASE_URL%)
+├── vite.config.ts               # base, site URL, route HTML generation, robots/sitemap, 404.html
+├── index.html                   # Shared head template (%SEO_*%, %SITE_URL%, %BASE_URL%)
 ├── rules.md                     # Design/architecture guidelines (from the original template)
 ├── LICENSE                      # Apache-2.0 (this repository)
 └── LICENSE-MIT                  # MIT license of the original project
@@ -182,7 +199,8 @@ $env:GITHUB_REPOSITORY = "Furkan-Ahmet-Ozdemir/portfolio-web-app"; npm run build
 | Name, bio, avatar, labels, social icons | `src/components/Hero.tsx`, `src/data/socials.ts` |
 | Site-wide details (name, handle, email, resume path) | `src/data/site.ts` |
 | Navbar handle (`@furkanahmetozdemir`) and footer name | `src/components/Navbar.tsx`, `src/components/Footer.tsx` |
-| Page title, description, keywords, OG/Twitter tags | `index.html` |
+| Page titles, descriptions, keywords, JSON-LD, sitemap settings | `src/seo/routes.ts` (head template in `index.html`) |
+| Runtime title/canonical/meta updates on navigation | `src/components/RouteSeo.tsx` |
 | Projects and their images | `src/data/projects.ts`, `public/projects/` |
 | Work experience | `src/data/experience.ts` |
 | Education, certifications, and languages | `src/data/credentials.ts`, `src/components/CredentialsGroups.tsx` |
@@ -196,7 +214,7 @@ Notes:
 
 - Image paths in `src/data/*.ts` can be root-relative such as `/projects/...` or `/tech/...`; components like `TechIcon`, `SocialIcon`, `ProjectCard`, `ProjectDetail`, and `ExperienceDetail` resolve them with `assetUrl()` (`src/lib/asset.ts`), which prepends `BASE_URL`. Use `assetUrl()` whenever you reference a static file in a new component; it is not needed for external URLs generated by `next-themes` and similar libraries.
 - For route links, use React Router's `<Link to="/...">` instead of `<a href="/...">`; otherwise links break on subpath deployments.
-- After adding `public/CNAME`, the `%SITE_URL%` and `%BASE_URL%` placeholders in `index.html` are filled in automatically at build time.
+- After adding `public/CNAME`, the `%SITE_URL%`, `%SEO_*%`, and `%BASE_URL%` placeholders in `index.html` are filled in automatically at build time (the `%SEO_*%` values are replaced per generated route).
 - The Hero's **Resume** button is hidden while `resume` in `src/data/site.ts` is empty. To re-enable it, place a PDF under `public/` and set `resume` to its path (for example `"/Furkan-Ahmet-Ozdemir-CV.pdf"`).
 
 ---
