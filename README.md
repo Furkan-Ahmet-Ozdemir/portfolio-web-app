@@ -49,7 +49,7 @@ The build generates a static HTML file for every route (for example `projects/in
 
 ## How Does the GitHub Data Work?
 
-1. `.github/workflows/deploy.yml` runs once a day at 10:00 Türkiye time (`0 7 * * *` UTC), on every push to `main`, and manually (`workflow_dispatch`).
+1. `.github/workflows/deploy.yml` runs once a day at 10:00 Türkiye time (`0 7 * * *` UTC), on every push to `main`, and manually (`workflow_dispatch`). The activity widget is sourced from `@faozdemir` by default.
 2. On scheduled or manual runs, `node scripts/fetch-github.mjs` runs:
    - Contribution calendar: `https://github-contributions-api.jogruber.de/v4/<username>?y=last`
    - Repositories: `https://api.github.com/users/<username>/repos?type=owner&sort=pushed&per_page=100`
@@ -67,10 +67,10 @@ To refresh the data locally:
 ```bash
 npm run fetch:github
 # or for a specific user:
-node scripts/fetch-github.mjs --username Furkan-Ahmet-Ozdemir
+node scripts/fetch-github.mjs --username faozdemir
 ```
 
-Username resolution order: `--username` → `GITHUB_USERNAME` environment variable → `username` already in `github.json`. In the workflow, if `vars.GITHUB_USERNAME` is not set, the repository owner (`github.repository_owner`) is used.
+Username resolution order: `--username` → `GITHUB_USERNAME` environment variable → `username` already in `github.json`. In the workflow, if `vars.GITHUB_USERNAME` is not set, `faozdemir` is used.
 
 ---
 
@@ -103,8 +103,8 @@ No environment variables are required. Optionally, define these in `.env` or `.e
 VITE_BASE_PATH=/portfolio-web-app
 # Canonical/OG/sitemap URL (default: derived from CNAME or the GitHub repository)
 VITE_SITE_URL=https://example.com
-# Username for fetch:github
-GITHUB_USERNAME=Furkan-Ahmet-Ozdemir
+# Username for the GitHub activity data
+GITHUB_USERNAME=faozdemir
 # Optional search-engine verification meta tag values
 VITE_GOOGLE_SITE_VERIFICATION=
 VITE_BING_SITE_VERIFICATION=
@@ -206,7 +206,7 @@ $env:GITHUB_REPOSITORY = "Furkan-Ahmet-Ozdemir/portfolio-web-app"; npm run build
 | Education, certifications, and languages | `src/data/credentials.ts`, `src/components/CredentialsGroups.tsx` |
 | Skills and their icons | `src/data/tech.ts`, `public/tech/` |
 | Quotes | `src/data/quote.ts`, `src/components/QuoteSection.tsx` |
-| GitHub user (data) | `GITHUB_USERNAME` repository variable or `node scripts/fetch-github.mjs --username <user>` |
+| GitHub activity account | `GITHUB_USERNAME` repository variable (default `faozdemir`) or `node scripts/fetch-github.mjs --username <user>` |
 | Repository whose star count is shown | `src/data/site.ts` (`githubRepo`) |
 | Custom domain | `public/CNAME` |
 

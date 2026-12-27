@@ -30,7 +30,7 @@ interface CacheEntry {
 export const GITHUB_DATA_URL = `${import.meta.env.BASE_URL}data/github.json`;
 export const GITHUB_CACHE_TTL_MS = 3 * 60 * 60 * 1000;
 
-const CACHE_KEY = "portfolio:github-activity:v1";
+const CACHE_KEY = "portfolio:github-activity:v2";
 
 let memoryCache: CacheEntry | null | undefined;
 let inFlight: Promise<GitHubActivityData> | null = null;

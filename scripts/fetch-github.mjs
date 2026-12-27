@@ -8,7 +8,8 @@
  * Usage:
  *   node scripts/fetch-github.mjs --username <login>
  *
- * Username resolution order: --username / GITHUB_USERNAME / existing JSON.
+ * Username resolution order: --username / GITHUB_USERNAME / existing JSON /
+ * default (faozdemir).
  */
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -19,6 +20,7 @@ const CONTRIBUTIONS_API = "https://github-contributions-api.jogruber.de/v4";
 const GITHUB_API = "https://api.github.com";
 const REQUEST_TIMEOUT_MS = 15_000;
 const TOP_REPO_LIMIT = 10;
+const DEFAULT_USERNAME = "faozdemir";
 
 function parseArgs(argv) {
   const args = {};
@@ -184,7 +186,7 @@ async function main() {
     args.username ??
     process.env.GITHUB_USERNAME ??
     previous?.username ??
-    ""
+    DEFAULT_USERNAME
   ).trim();
 
   if (!username) {
